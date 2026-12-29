@@ -246,6 +246,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "langchain-core" },
+    { name = "langchain-text-splitters" },
     { name = "pypdf", extra = ["crypto"] },
 ]
 
@@ -258,6 +259,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "langchain-core", specifier = ">=1.9.8" },
+    { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "pypdf", extras = ["crypto"], specifier = ">=7.4.2" },
 ]
 
