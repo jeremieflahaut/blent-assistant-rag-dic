@@ -67,11 +67,11 @@ Après `./run.sh` :
 TQDM_DISABLE=1 uv run --with nbconvert jupyter nbconvert --to notebook --execute --inplace evaluation_rag.ipynb
 ```
 
-Les 619 questions prennent environ 40 minutes dans la Cloud Sandbox. Les réponses sont enregistrées au fur
+Les 619 questions prennent environ 50 minutes dans la Cloud Sandbox. Les réponses sont enregistrées au fur
 et à mesure dans `reponses_<version>.json` : après une interruption, la même commande reprend où elle
 s'était arrêtée. Pour un essai rapide, ajouter `NB_QUESTIONS=10` devant la commande.
 
-Résultat avec `mistral-small3.2:24b` : **F1 BERTScore de 75,8 %** (précision 73,1 %, rappel 79,0 %).
+Résultat avec `mistral-small3.2:24b` : **F1 BERTScore de 74,3 %** (précision 71,3 %, rappel 78,0 %).
 
 ## Prérequis
 
