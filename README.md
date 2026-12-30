@@ -36,19 +36,25 @@ dans le fichier. Au premier lancement, le modèle d'embedding `intfloat/multilin
 (2,2 Go) est aussi téléchargé. On peut relancer le script sans risque : les étapes déjà faites
 sont sautées.
 
-Le serveur Ollama reste démarré après le script : on peut ensuite ouvrir le notebook dans
-VS Code ou Jupyter, avec le noyau de l'environnement `.venv`, et poser d'autres questions.
+### Poser une question
 
-Pour poser une question dans une conversation :
+1. Ouvrir `pipeline_rag.ipynb` dans VS Code ou Jupyter, avec le noyau de l'environnement `.venv`.
+   Le serveur Ollama reste démarré après `run.sh`.
+2. Exécuter toutes les cellules (« Run All ») pour charger le pipeline en mémoire.
+3. Ajouter une cellule à la fin du notebook et y écrire la question :
 
 ```python
-config = {"configurable": {"thread_id": "conversation-1"}}
-etat = assistant.invoke({"messages": [("user", "Quelle est la classe de risque du fonds Amundi CAC 40 ?")]}, config)
-print(etat["messages"][-1].content)
+poser("Quelle est la classe de risque du fonds Amundi CAC 40 ?", "conversation-1")
 ```
 
-Une question posée ensuite avec le même `thread_id` tient compte de l'historique ; un autre
-`thread_id` ouvre une nouvelle conversation.
+Le deuxième argument est le nom de la conversation. Avec le même nom, la question suivante tient
+compte de l'historique :
+
+```python
+poser("Et ses frais d'entrée ?", "conversation-1")
+```
+
+Un autre nom ouvre une nouvelle conversation.
 
 ### Autre modèle
 
@@ -64,8 +70,10 @@ OLLAMA_MODEL=ministral-3:3b ./run.sh
 Après `./run.sh` :
 
 ```bash
-TQDM_DISABLE=1 uv run --with nbconvert jupyter nbconvert --to notebook --execute --inplace evaluation_rag.ipynb
+uv run --with nbconvert jupyter nbconvert --execute --inplace evaluation_rag.ipynb
 ```
+
+Cette commande exécute toutes les cellules du notebook et enregistre les résultats dedans.
 
 Les 619 questions prennent environ 50 minutes dans la Cloud Sandbox. Les réponses sont enregistrées au fur
 et à mesure dans `reponses_<version>.json` : après une interruption, la même commande reprend où elle
