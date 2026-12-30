@@ -9,12 +9,13 @@ ChromaDB et modèle de génération open weights servi par Ollama.
 
 - `pipeline_rag.ipynb` : construction du pipeline, de bout en bout
   1. chargement des 63 DIC (`data/DIC/`)
-  2. découpage en chunks
-  3. indexation dans ChromaDB (`chroma_db/`, reconstruite à chaque exécution)
-  4. modèle de génération
-  5. chaîne RAG avec sources
-  6. mémoire conversationnelle
-  7. démonstration
+  2. modèle de génération
+  3. nom du fonds, lu par le modèle dans chaque DIC
+  4. découpage en chunks
+  5. indexation dans ChromaDB (`chroma_db/`, reconstruite à chaque exécution)
+  6. chaîne RAG avec sources
+  7. mémoire conversationnelle
+  8. démonstration
 - `evaluation_rag.ipynb` : F1 BERTScore du pipeline sur le jeu d'évaluation
 - `data/dataset_eval/` : jeu d'évaluation fourni
 - `run.sh` : installation et exécution du notebook
