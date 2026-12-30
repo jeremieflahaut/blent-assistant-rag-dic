@@ -14,6 +14,8 @@ ChromaDB et modèle de génération open weights servi par Ollama.
   4. modèle de génération
   5. chaîne RAG avec sources
   6. mémoire conversationnelle
+  7. démonstration
+- `evaluation_rag.ipynb` : F1 BERTScore du pipeline sur le jeu d'évaluation
 - `data/dataset_eval/` : jeu d'évaluation fourni
 - `run.sh` : installation et exécution du notebook
 
@@ -55,6 +57,20 @@ Par exemple, sur une machine avec peu de mémoire GPU :
 ```bash
 OLLAMA_MODEL=ministral-3:3b ./run.sh
 ```
+
+## Évaluer le pipeline
+
+Après `./run.sh` :
+
+```bash
+TQDM_DISABLE=1 uv run --with nbconvert jupyter nbconvert --to notebook --execute --inplace evaluation_rag.ipynb
+```
+
+Les 619 questions prennent environ 40 minutes dans la Cloud Sandbox. Les réponses sont enregistrées au fur
+et à mesure dans `reponses_<version>.json` : après une interruption, la même commande reprend où elle
+s'était arrêtée. Pour un essai rapide, ajouter `NB_QUESTIONS=10` devant la commande.
+
+Résultat avec `mistral-small3.2:24b` : **F1 BERTScore de 75,8 %** (précision 73,1 %, rappel 79,0 %).
 
 ## Prérequis
 
